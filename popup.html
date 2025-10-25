@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Image Sensor</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      background: #0f1117;
+      color: #f3f3f3;
+      margin: 0;
+      padding: 16px;
+      width: 280px;
+    }
+    h2 { 
+      margin: 0 0 4px; 
+      font-size: 18px; 
+    }
+    .version {
+      font-size: 10px;
+      opacity: 0.5;
+      margin-bottom: 12px;
+    }
+    select, input {
+      width: 100%;
+      background: #1b1d23;
+      border: 1px solid #2e2e35;
+      border-radius: 6px;
+      padding: 6px;
+      color: #f3f3f3;
+      margin-top: 6px;
+    }
+    button {
+      background: #22242b;
+      color: #fff;
+      border: 1px solid #393b41;
+      padding: 6px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    button:hover { background: #3a3d46; }
+    .keyword-list {
+      margin-top: 10px;
+      max-height: 150px;
+      overflow-y: auto;
+      border-top: 1px solid #333;
+      padding-top: 6px;
+    }
+    .kw-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 4px 0;
+    }
+    .kw-item span { font-size: 13px; }
+    .kw-item button {
+      font-size: 12px;
+      padding: 2px 6px;
+      background: #a33;
+      border: none;
+      border-radius: 4px;
+    }
+    .kw-item button:hover { background: #d44; }
+  </style>
+</head>
+<body>
+  <h2>Image Sensor</h2>
+  <div class="version">v1.0.0</div>
+
+  <label for="speedMode">Scan Speed:</label>
+  <select id="speedMode">
+    <option value="paling-cepat">Paling Cepat (Instant)</option>
+    <option value="cepat">Cepat</option>
+    <option value="normal">Normal</option>
+    <option value="lambat">Lambat</option>
+  </select>
+
+  <input id="newKw" placeholder="Add keyword (e.g. bahlil)" />
+  <button id="addBtn" style="margin-top:6px;">Add</button>
+
+  <div class="keyword-list" id="kwList"></div>
+
+  <button id="saveBtn" style="margin-top:10px;width:100%;">Save Settings</button>
+
+  <p style="font-size:11px;opacity:0.7;margin-top:10px;">
+    <strong>Features:</strong><br>
+    • Smart keyword detection<br>
+    • Lazy-load support<br>
+    • Dynamic content tracking<br>
+    • One-click uncensor
+  </p>
+
+  <script src="popup.js"></script>
+</body>
+</html>

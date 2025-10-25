@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Image Sensor",
+  "version": "1.0.0",
+  "description": "Blurs images containing keywords with enhanced detection for lazy-loaded and dynamic content.",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "host_permissions": ["<all_urls>"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Image Sensor"
+  },
+  "icons": {
+    "16": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content_script.js"],
+      "run_at": "document_start"
+    }
+  ]
+}
